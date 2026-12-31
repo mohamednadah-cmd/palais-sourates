@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Quiz Unser Familientag</title>
+<meta name="claude:search" content="Quiz de vocabulaire allemand-français noté sur 20 sur la famille et les activités du dimanche. On choisit la bonne traduction dans les deux sens, puis on écrit les mots, les pluriels et les phrases en allemand. Page rouge cerise avec un gâteau Forêt-Noire dont les 20 cerises montrent la note. Interrogation, flashcards, révision de vocabulaire.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#351710;--soft:#ffe3e8;--mut:#79564c;--red:#b5123b;--line:#e3bfc4;--ok:#dff3dc;--half:#fff0c2;--ko:#ffd3d8;--acc:#b5123b;}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#21100d;--ink:#fbeee9;--soft:#3b1d19;--mut:#d3b1a7;--line:#6b3d36;--ok:#1f3d22;--half:#4a3a10;--ko:#5c1a26;--acc:#ff8fa6;}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0}
+.w{max-width:860px;margin:auto;padding:24px 18px}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:9px 16px;cursor:pointer;font-weight:600}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:800;font-size:18px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<p id="warn" style="margin:0;padding:18px;background:#ffd84a;color:#000;font-size:19px">Le quiz ne peut pas démarrer ici : c’est un simple aperçu ou un navigateur trop ancien. Ouvre-le dans Safari ou Chrome.</p>
+
+<section id="home">
+<style>
+.hero{background:var(--red);color:#fff}
+.hero .w{display:grid;grid-template-columns:1fr minmax(120px,250px);gap:16px;align-items:center}
+.hero h1{font-size:32px;font-size:clamp(32px,7vw,50px)}.hero p{margin:12px 0 0}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{font:600 21px Fredoka,sans-serif;padding:0;margin-bottom:10px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.opts label{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;background:var(--soft);cursor:pointer;line-height:1.3}
+.opts input{width:22px;height:22px;accent-color:var(--red);flex:none}.opts small{display:block;color:var(--mut);font-size:14px}
+#resume{margin-bottom:22px}#info{color:var(--mut);margin:10px 0 24px;font-size:15px}
+summary{cursor:pointer;font-weight:800;min-height:44px;padding-top:9px}
+.voc{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.voc>*{padding:6px 0;border-bottom:1px solid var(--line)}.voc h3{grid-column:1/-1;padding-top:20px;font-size:20px}
+@media(max-width:480px){.hero .w{grid-template-columns:1fr 122px}}
+</style>
+<div class="hero"><div class="w"><div><h1>Unser Familientag</h1><p>Le vocabulaire du chapitre 3 et du texte « Aktivitäten am Sonntag ».</p></div><svg class="cake" viewBox="0 0 240 240" role="img" aria-label="Gâteau aux 20 cerises"></svg></div></div>
+<div class="w">
+<button class="go" id="resume" hidden></button>
+<fieldset><legend>Que veux-tu réviser ?</legend><div class="opts" id="parts"></div></fieldset>
+<fieldset><legend>Quelle longueur ?</legend><div class="opts">
+<label><input type="radio" name="len" id="full" checked><span>Complet<small>Chaque mot dans les deux sens, puis à l’écrit</small></span></label>
+<label><input type="radio" name="len" id="fast"><span>Rapide<small>Tous les mots, mais une seule question chacun</small></span></label></div></fieldset>
+<button class="go" id="start">Commencer</button>
+<p id="info"></p>
+<details><summary>Relire le vocabulaire avant de commencer</summary><div class="voc" id="voc"></div></details>
+</div></section>
+
+<section id="quiz" hidden>
+<style>
+.top{background:var(--red);color:#fff}.top .w{padding-block:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top button{background:none;border-color:#ffffff80;color:#fff;min-height:44px}
+.bar{height:10px;border-radius:9px;background:#ffffff40;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .3s}
+#ask{font-size:28px;font-size:clamp(28px,6.5vw,44px);margin:6px 0 12px;overflow-wrap:break-word}#ask.long{font-size:23px;font-size:clamp(23px,5vw,32px);line-height:1.2}
+#kind{margin:0;color:var(--mut);font-weight:600}
+#hint{margin:0 0 16px;padding:10px 14px;border-radius:12px;background:var(--soft)}
+#choices{display:grid;gap:10px}#choices button{text-align:left;font-size:18px;min-height:56px}
+#choices .ok{background:var(--ok);border-color:#4c9a50}#choices .ko{background:var(--ko);border-color:#d0385a}
+#answer{width:100%;font-size:21px;padding:13px 15px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
+.keys{display:flex;gap:8px;margin:10px 0}.keys button{flex:1;font-size:20px;padding:4px}
+#fb{margin-top:14px;padding:14px 16px;border-radius:14px}#fb p{margin:0}#fb .de{font-size:21px;font-weight:800;margin:4px 0}#fb mark{background:none;color:var(--acc);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+#next{margin-top:12px}
+</style>
+<div class="top"><div class="w"><div class="row"><strong id="step"></strong><button id="pause">Pause</button></div><div class="bar"><i id="fill"></i></div></div></div>
+<div class="w"><p id="kind"></p><h2 id="ask"></h2><p id="hint"></p>
+<div id="choices"></div>
+<form id="form"><input id="answer" lang="de" aria-label="Ta réponse en allemand" placeholder="Écris en allemand" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+<div class="keys" id="keys"></div><button class="go" id="check">Vérifier</button></form>
+<div id="fb" aria-live="polite" hidden></div><button class="go" id="next" hidden>Continuer</button></div>
+</section>
+
+<section id="end" hidden>
+<style>
+#note{font-size:54px;font-size:clamp(54px,14vw,96px)}#steps{display:grid;gap:12px;margin:0 0 24px}
+#steps .bar{background:var(--soft);margin-top:4px}#steps .bar i{background:var(--red)}
+.err{padding:12px 0;border-bottom:1px solid var(--line)}.err b{font-size:19px}.err p{margin:0;color:var(--mut)}
+#end .acts{display:grid;gap:10px;margin:0 0 26px}#end h2{font-size:26px;margin-bottom:12px}
+</style>
+<div class="hero"><div class="w"><div><p style="margin:0">Ta note</p><h1 id="note"></h1><p id="pts"></p></div><svg class="cake" id="cake2" viewBox="0 0 240 240" role="img" aria-label="Une cerise par point"></svg></div></div>
+<div class="w"><div id="steps"></div><div class="acts"><button class="go" id="redo">Refaire mes erreurs</button><button id="again">Nouveau quiz</button></div><div id="errs"></div></div>
+</section>
+
+<script>
+if(!Object.fromEntries)Object.fromEntries=function(a){var o={};a.forEach(function(e){o[e[0]]=e[1]});return o};
+if(!Array.prototype.flatMap)Array.prototype.flatMap=function(f){return [].concat.apply([],this.map(function(x,i){return f(x,i)}))};
+var _a, _b;
+{
+  let grade2 = function(q, v) {
+    const t = target(q), w = by[q.i], goods = [t, ...q.pl ? [] : w.alt];
+    if (goods.some((g) => tight(g) === tight(v))) return [1, ""];
+    const art = /^(der|die|das) /;
+    if (w.g !== "x" && art.test(t) && norm(v).replace(art, "").replace(/ /g, "") === tight(t.replace(art, ""))) return [0.5, "Le mot est bien écrit, mais l’article attendu est « " + t.slice(0, 3) + " »."];
+    const a = norm(t).split(" ");
+    if (a.length > 3 && Math.max(...goods.map((g) => {
+      const x = norm(g).split(" ");
+      return lcs(x, norm(v).split(" ")).size / Math.max(x.length, norm(v).split(" ").length);
+    })) >= 0.75) return [0.5, "Presque : la phrase est en grande partie juste."];
+    return [0, ""];
+  }, opts2 = function(w, t) {
+    const f = t === "df" ? "fr" : "de", x = t === "df" ? w.xf : w.xd;
+    return mix([w[f], ...x || mix(W.filter((o) => o.g === w.g && o !== w)).slice(0, 3).map((o) => o[f])]);
+  }, build2 = function() {
+    const on = PARTS.map((p) => p[0]).filter((p) => $("p-" + p).checked), q = [];
+    const ws = mix(W.filter((w) => on.includes(w.part)));
+    if ($("fast").checked) ws.forEach((w, n) => q.push({ i: w.de, t: ORD[n % 3] }));
+    else ws.forEach((w) => ORD.forEach((t) => q.push({ i: w.de, t })));
+    if (on.includes("pl")) W.filter((w) => w.pl).forEach((w) => q.push({ i: w.de, t: "w", pl: 1 }));
+    return q;
+  }, show2 = function(v) {
+    view = v;
+    for (const s of ["home", "quiz", "end"]) $(s).hidden = s !== v;
+    scrollTo(0, 0);
+  }, cake2 = function(el, n) {
+    let s = '<circle cx="120" cy="126" r="112" fill="#6d0922"/><circle cx="120" cy="120" r="112" fill="#fff"/><circle cx="120" cy="120" r="100" fill="#4a2115"/><circle cx="120" cy="120" r="66" fill="#fff3ee"/>';
+    for (let i = 0; i < 34; i++) {
+      const a = i * 2.4, r = 9 * Math.sqrt(i);
+      s += `<rect x="${120 + r * Math.cos(a) - 6}" y="${120 + r * Math.sin(a) - 2}" width="13" height="4" rx="2" fill="${i % 2 ? "#6b3524" : "#4a2115"}" transform="rotate(${i * 47} ${120 + r * Math.cos(a)} ${120 + r * Math.sin(a)})"/>`;
+    }
+    for (let i = 0; i < 20; i++) {
+      const a = (i / 20 * 360 - 90) * Math.PI / 180, x = 120 + 84 * Math.cos(a), y = 120 + 84 * Math.sin(a);
+      s += `<circle cx="${x}" cy="${y}" r="12.5" fill="#fff"/>` + (i < n ? `<circle cx="${x}" cy="${y}" r="9" fill="#d3143f"/><circle cx="${x - 3}" cy="${y - 3}" r="2.4" fill="#ffb3c2"/>` : `<circle cx="${x}" cy="${y}" r="6" fill="#ecd9d2"/>`);
+    }
+    el.innerHTML = s;
+  }, home2 = function() {
+    show2("home");
+    const n = build2().length;
+    $("start").disabled = !n;
+    $("start").textContent = n ? "Commencer" : "Choisis au moins une partie";
+    $("info").textContent = n ? n + " questions. Majuscules, espaces et ponctuation ne comptent pas. Un mot juste avec un mauvais article, ou une phrase presque juste, vaut un demi-point." : "";
+    const live = st && st.n < st.q.length;
+    $("resume").hidden = !live;
+    if (live) $("resume").textContent = "Reprendre à la question " + (st.n + 1) + " sur " + st.q.length;
+  }, ask2 = function(draft) {
+    clearTimeout(timer);
+    done = false;
+    if (st.n >= st.q.length) return finish2();
+    show2("quiz");
+    const q = st.q[st.n], w = by[q.i], wr = q.t === "w";
+    $("step").textContent = st.n + 1 + " / " + st.q.length + " · " + STEP[q.t];
+    $("fill").style.width = st.n / st.q.length * 100 + "%";
+    $("kind").textContent = q.pl ? "Écris le pluriel de" : wr ? "Écris en allemand" : "Choisis la bonne traduction";
+    const a = q.pl ? w.de : q.t === "df" ? w.de : w.fr;
+    $("ask").textContent = a;
+    $("ask").className = a.length > 26 ? "long" : "";
+    $("ask").lang = q.pl || q.t === "df" ? "de" : "fr";
+    $("hint").hidden = !wr;
+    $("hint").textContent = q.pl ? PL + " (" + w.fr + ")" : w.hint;
+    $("choices").hidden = wr;
+    $("form").hidden = !wr;
+    $("fb").hidden = $("next").hidden = true;
+    $("check").hidden = $("keys").hidden = false;
+    $("answer").readOnly = false;
+    $("choices").innerHTML = wr ? "" : q.o.map((o, i) => `<button id="c${i}" data-i="${i}">${esc(o)}</button>`).join("");
+    if (wr) {
+      $("answer").value = draft || "";
+      $("answer").focus({ preventScroll: true });
+    }
+  }, answer2 = function(v) {
+    if (done) return;
+    const q = st.q[st.n], w = by[q.i], wr = q.t === "w";
+    if (wr && !v.trim()) return;
+    done = true;
+    const good = q.t === "df" ? w.fr : target(q);
+    const [p, msg] = wr ? grade2(q, v) : [v === good ? 1 : 0, ""];
+    q.p = p;
+    q.v = v;
+    st.n++;
+    save();
+    $("fill").style.width = st.n / st.q.length * 100 + "%";
+    if (!wr) for (const b of $("choices").children) {
+      b.disabled = true;
+      const o = q.o[b.dataset.i];
+      if (o === good) b.className = "ok";
+      else if (o === v) b.className = "ko";
+    }
+    else {
+      $("answer").readOnly = true;
+      $("check").hidden = $("keys").hidden = true;
+    }
+    const f = $("fb");
+    f.hidden = false;
+    f.style.background = `var(--${p === 1 ? "ok" : p ? "half" : "ko"})`;
+    f.innerHTML = p === 1 ? `<p><b>Juste !</b></p>${wr ? `<p class="de" lang="de">${esc(good)}</p>` : ""}` : `<p><b>${p ? "Un demi-point." : "Pas tout à fait."}</b> ${esc(msg)}</p><p class="de">${wr ? marked(good, v) : esc(good)}</p>${wr && !p ? "<p>Les lettres soulignées manquaient ou étaient fausses.</p>" : ""}`;
+    $("next").hidden = false;
+    $("next").textContent = st.n < st.q.length ? "Continuer" : "Voir ma note";
+    $("next").focus({ preventScroll: true });
+    $("next").scrollIntoView({ block: "nearest" });
+    if (p === 1 && !wr) timer = setTimeout(ask2, 850);
+  }, finish2 = function() {
+    show2("end");
+    const q = st.q, s = q.reduce((a, x) => a + x.p, 0), raw = s / q.length * 20, n = s === q.length ? 20 : Math.min(19.5, Math.round(raw * 2) / 2);
+    $("note").textContent = fmt(n) + " / 20";
+    $("pts").textContent = fmt(s) + (s > 1 ? " points" : " point") + " pour " + q.length + " questions";
+    cake2($("cake2"), Math.floor(n));
+    $("steps").innerHTML = ORD.map((t) => {
+      const x = q.filter((y) => y.t === t);
+      if (!x.length) return "";
+      const r = x.reduce((a, y) => a + y.p, 0);
+      return `<div><div class="row"><span>${STEP[t]}</span><b>${fmt(r)} / ${x.length}</b></div><div class="bar"><i style="width:${r / x.length * 100}%"></i></div></div>`;
+    }).join("");
+    const e = q.filter((x) => x.p < 1);
+    $("redo").hidden = !e.length;
+    $("errs").innerHTML = e.length ? "<h2>À revoir</h2>" + e.map((x) => {
+      const w = by[x.i];
+      return `<div class="err"><b lang="de">${esc(target(x))}</b><p>${esc(w.fr)}${x.pl ? " (au pluriel)" : ""}</p><p>Ta réponse : ${esc(x.v)}</p></div>`;
+    }).join("") : "<h2>Aucune erreur</h2>";
+  };
+  var grade = grade2, opts = opts2, build = build2, show = show2, cake = cake2, home = home2, ask = ask2, answer = answer2, finish = finish2;
+  const $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const S = "Nom au singulier, avec son article (der, die ou das).", M = "Nom au masculin singulier, avec son article.", F = "Nom au féminin singulier, avec son article.", PL = "Nom au pluriel, avec son article.", A = "Adjectif, forme de base (sans terminaison).", V = "Verbe à l’infinitif.", I = "Mot invariable.", P = "Phrase complète. Le sujet « ils » se dit « sie ».";
+  const W = [
+    ["lex", "fam", "die Familie", "la famille", S, "die Familien"],
+    ["lex", "adj", "langweilig", "ennuyeux", A],
+    ["lex", "adj", "schrecklich", "horrible", A],
+    ["lex", "adj", "lustig", "drôle", A],
+    ["lex", "adj", "toll", "super", A],
+    ["lex", "fam", "der Vater", "le père", M, "die Väter"],
+    ["lex", "fam", "die Mutter", "la mère", F, "die Mütter"],
+    ["lex", "fam", "die Eltern", "les parents", PL],
+    ["lex", "fam", "der Großvater", "le grand-père", M, "die Großväter"],
+    ["lex", "fam", "die Großmutter", "la grand-mère", F, "die Großmütter"],
+    ["lex", "fam", "die Großeltern", "les grands-parents", PL],
+    ["lex", "fam", "das Kind", "l’enfant", S, "die Kinder"],
+    ["lex", "fam", "der Sohn", "le fils", M, "die Söhne"],
+    ["lex", "fam", "die Tochter", "la fille (de ses parents)", F, "die Töchter"],
+    ["lex", "fam", "der Bruder", "le frère", M, "die Brüder"],
+    ["lex", "fam", "die Schwester", "la sœur", F, "die Schwestern"],
+    ["lex", "fam", "die Geschwister", "les frères et sœurs", PL + " Un seul mot."],
+    ["lex", "fam", "der Onkel", "l’oncle", M, "die Onkel"],
+    ["lex", "fam", "die Tante", "la tante", F, "die Tanten"],
+    ["lex", "fam", "der Cousin", "le cousin", M, "die Cousins"],
+    ["lex", "fam", "die Cousine", "la cousine", F, "die Cousinen"],
+    ["txt", "nom", "der Dienstag", "mardi", S],
+    ["txt", "nom", "der Sonntag", "dimanche", S],
+    ["txt", "nom", "der Dezember", "décembre", S],
+    ["txt", "nom", "die Aktivität", "l’activité", S],
+    ["txt", "nom", "das Brettspiel", "le jeu de société", S],
+    ["txt", "nom", "das Videospiel", "le jeu vidéo", S],
+    ["txt", "nom", "der Ausflug", "l’excursion", S],
+    ["txt", "nom", "der Kuchen", "le gâteau", S],
+    ["txt", "nom", "der Kaffee", "le café", S],
+    ["txt", "nom", "der Wald", "la forêt", S],
+    ["txt", "adj", "deutsch", "allemand", A],
+    ["txt", "ver", "spielen", "jouer", V],
+    ["txt", "ver", "machen", "faire", V],
+    ["txt", "ver", "essen", "manger", V],
+    ["txt", "ver", "trinken", "boire", V],
+    ["txt", "ver", "gehen", "aller (à pied)", V],
+    ["txt", "ver", "spazieren gehen", "se promener", V + " En deux mots."],
+    ["txt", "ver", "fernsehen", "regarder la télévision", V + " En un seul mot."],
+    ["txt", "inv", "gern", "volontiers (aimer faire)", I],
+    ["txt", "inv", "zusammen", "ensemble", I],
+    ["txt", "inv", "auch", "aussi", I],
+    ["txt", "inv", "oder", "ou", I],
+    ["txt", "inv", "und", "et", I],
+    ["phr", "x", "am Sonntag", "le dimanche", "Expression en deux mots : préposition + jour.", 0, ["le samedi", "un mardi", "dans la semaine"], ["im Sonntag", "der Sonntag", "am Dienstag"]],
+    ["phr", "x", "im Wald", "dans la forêt", "Expression en deux mots : préposition + nom.", 0, ["vers la montagne", "à la maison", "dans la ville"], ["am Wald", "der Wald", "im Kuchen"]],
+    ["phr", "x", "einen Ausflug machen", "faire une excursion", "Expression en trois mots, verbe à l’infinitif à la fin.", 0, ["faire un gâteau", "se promener en forêt", "jouer ensemble"], ["einen Kuchen machen", "ein Ausflug spielen", "einen Ausflug gehen"]],
+    ["phr", "x", "Dienstag, den 15. Dezember", "mardi 15 décembre", "La date complète. Écris 15 en chiffres.", 0, ["dimanche 15 décembre", "jeudi 15 décembre", "mardi 5 décembre"], ["Sonntag, den 15. Dezember", "Dienstag, der 15. Dezember", "Donnerstag, den 15. Dezember"]],
+    ["phr", "x", "Aktivitäten am Sonntag", "activités du dimanche", "Le titre du texte. « Activités » au pluriel, sans article.", 0, ["activités du mardi", "excursion du dimanche", "activités en forêt"], ["Aktivitäten im Sonntag", "Aktivität am Dienstag", "Ausflug am Sonntag"]],
+    ["phr", "x", "Die deutschen Familien spielen gern zusammen Brettspiele.", "Les familles allemandes aiment jouer ensemble à des jeux de société.", "Phrase complète. Utilise « gern » puis « zusammen ».", 0, ["Les familles allemandes jouent aussi à des jeux vidéo.", "Les familles allemandes aiment regarder la télévision ensemble.", "Les enfants allemands aiment jouer ensemble à des jeux de société."], ["Die deutschen Familien spielen auch zusammen Videospiele.", "Die deutschen Familien machen gern zusammen Ausflüge.", "Die deutschen Kinder spielen gern zusammen Brettspiele."], ["Die deutschen Familien spielen zusammen gern Brettspiele", "Die deutschen Familien spielen gern Brettspiele zusammen"]],
+    ["phr", "x", "Sie machen einen Ausflug.", "Ils font une excursion.", P, 0, ["Ils font un gâteau.", "Ils vont dans la forêt.", "Ils jouent ensemble."], ["Sie machen einen Kuchen.", "Sie spielen einen Ausflug.", "Sie gehen im Wald."]],
+    ["phr", "x", "Sie essen Kuchen und trinken Kaffee.", "Ils mangent du gâteau et boivent du café.", P + " « Du » ne se traduit pas.", 0, ["Ils mangent du gâteau ou boivent du café.", "Ils font un gâteau et boivent du café.", "Ils boivent du café et regardent la télévision."], ["Sie essen Kuchen oder trinken Kaffee.", "Sie trinken Kuchen und essen Kaffee.", "Sie machen Kuchen und trinken Kaffee."], ["Sie essen Kuchen und sie trinken Kaffee"]],
+    ["phr", "x", "Sie spielen auch Videospiele.", "Ils jouent aussi à des jeux vidéo.", P, 0, ["Ils jouent ensemble à des jeux vidéo.", "Ils aiment jouer à des jeux de société.", "Ils jouent aussi à des jeux de société."], ["Sie spielen gern Videospiele.", "Sie spielen auch Brettspiele.", "Sie sehen auch Videospiele."]],
+    ["phr", "x", "Sie gehen im Wald spazieren.", "Ils se promènent dans la forêt.", P, 0, ["Ils font une excursion dimanche.", "Ils jouent dans la forêt.", "Ils mangent dans la forêt."], ["Sie spielen im Wald.", "Sie gehen am Sonntag spazieren.", "Sie spazieren gehen im Wald."]],
+    ["phr", "x", "Sie sehen zusammen fern.", "Ils regardent la télévision ensemble.", P + " Attention au verbe à particule séparable.", 0, ["Ils jouent ensemble.", "Ils regardent aussi la télévision.", "Ils se promènent ensemble."], ["Sie fernsehen zusammen.", "Sie sehen auch fern.", "Sie spielen zusammen fern."]]
+  ].map(([part, g, de, fr, hint, pl, xf, xd, alt]) => ({ part, g, de, fr, hint, pl, xf, xd, alt: alt || [] }));
+  const by = Object.fromEntries(W.map((w) => [w.de, w]));
+  const PARTS = [["lex", "La famille", "Tout le lexique du chapitre 3"], ["pl", "Les pluriels", "Les pluriels indiqués dans le lexique"], ["txt", "Les mots du texte", "Noms, verbes et petits mots"], ["phr", "Expressions et phrases", "Tout le texte du cahier"]];
+  const STEP = { df: "Allemand → français", fd: "Français → allemand", w: "Écrire en allemand" }, ORD = ["df", "fd", "w"];
+  const mix = (a) => {
+    a = [...a];
+    for (let i = a.length; i > 1; ) {
+      const j = Math.random() * i-- | 0;
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const KEY = "familientag-1", save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(st));
+    } catch (e) {
+    }
+  };
+  let st = null, view = "home", done = false, timer = 0;
+  const norm = (s) => s.normalize("NFC").toLowerCase().replace(/ß/g, "ss").replace(/grob(?=vater|väter|mutter|mütter|eltern)/g, "gross").replace(/fünfzehnten|15ten/g, "15").replace(/[.,;:!?"«»’'-]/g, " ").replace(/\s+/g, " ").trim();
+  const tight = (s) => norm(s).replace(/ /g, "");
+  const lcs = (a, b) => {
+    const t = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+    for (let i = a.length; i--; ) for (let j = b.length; j--; ) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+    const k = /* @__PURE__ */ new Set();
+    for (let i = 0, j = 0; i < a.length && j < b.length; ) if (a[i] === b[j]) {
+      k.add(i);
+      i++;
+      j++;
+    } else t[i + 1][j] >= t[i][j + 1] ? i++ : j++;
+    return k;
+  };
+  const target = (q) => q.pl ? by[q.i].pl : by[q.i].de;
+  const marked = (t, v) => {
+    const a = [...t], k = lcs(a.map((c) => c.toLowerCase()), [...v.normalize("NFC").toLowerCase()]);
+    return a.map((c, i) => k.has(i) || /[\s.,]/.test(c) ? esc(c) : "<mark>" + esc(c) + "</mark>").join("");
+  };
+  const order = (q) => ORD.flatMap((t) => mix(q.filter((x) => x.t === t))).map((x) => ({ i: x.i, t: x.t, pl: x.pl, o: x.t === "w" ? null : opts2(by[x.i], x.t) }));
+  const fmt = (n) => String(n).replace(".", ",");
+  $("parts").innerHTML = PARTS.map(([k, a, b]) => `<label><input type="checkbox" id="p-${k}" checked><span>${a}<small>${b}</small></span></label>`).join("");
+  $("keys").innerHTML = [..."äöüß"].map((c) => `<button type="button" aria-label="Insérer ${c}">${c}</button>`).join("");
+  $("voc").innerHTML = PARTS.filter((p) => p[0] !== "pl").map((p) => `<h3>${p[1]}</h3>` + W.filter((w) => w.part === p[0]).map((w) => `<span lang="de"><b>${esc(w.de)}</b>${w.pl ? "<br>" + esc(w.pl) : ""}</span><span>${esc(w.fr)}</span>`).join("")).join("");
+  cake2(document.querySelector(".cake"), 20);
+  $("home").addEventListener("change", home2);
+  $("start").onclick = () => {
+    st = { n: 0, q: order(build2()) };
+    save();
+    ask2();
+  };
+  $("resume").onclick = () => ask2();
+  $("pause").onclick = () => {
+    clearTimeout(timer);
+    home2();
+  };
+  $("choices").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (b) answer2(st.q[st.n].o[b.dataset.i]);
+  };
+  $("form").onsubmit = (e) => {
+    e.preventDefault();
+    answer2($("answer").value);
+  };
+  $("keys").onpointerdown = (e) => e.preventDefault();
+  $("keys").onclick = (e) => {
+    const b = e.target.closest("button"), a = $("answer");
+    if (!b) return;
+    a.setRangeText(b.textContent, a.selectionStart, a.selectionEnd, "end");
+    a.focus();
+  };
+  $("next").onclick = () => ask2();
+  $("redo").onclick = () => {
+    st = { n: 0, q: order(st.q.filter((x) => x.p < 1)) };
+    save();
+    ask2();
+  };
+  $("again").onclick = home2;
+  const boot = (d) => {
+    try {
+      st = JSON.parse(localStorage.getItem(KEY));
+    } catch (e) {
+    }
+    if (d && d.st) st = d.st;
+    if (st && (!st.q || st.q.some((x) => !by[x.i]))) st = null;
+    if (d && d.c) {
+      for (const [k, v] of d.c) if ($(k)) $(k).checked = v;
+    }
+    if (st && d && d.view === "quiz") ask2(d.done ? "" : d.a);
+    else if (st && d && d.view === "end") finish2();
+    else home2();
+  };
+  const hot = (_a = window.claude) == null ? void 0 : _a.hot;
+  (_b = hot == null ? void 0 : hot.snapshot) == null ? void 0 : _b.call(hot, () => ({ st, view, done, a: $("answer").value, c: [...document.querySelectorAll("#home input")].map((e) => [e.id, e.checked]) }));
+  (hot == null ? void 0 : hot.ready) ? hot.ready(boot) : boot(hot == null ? void 0 : hot.data);
+}
+document.getElementById("warn").style.display="none";
+</script></body></html>
